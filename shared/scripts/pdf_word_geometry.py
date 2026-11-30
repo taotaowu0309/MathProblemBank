@@ -88,6 +88,17 @@ def normalize_lookup_text(text: str) -> str:
     )
 
 
+_LINE_WRAP_JOIN_RE = re.compile(
+    r"(?<=[^\W\d_])[-­‐][ \t]*\r?\n\s*(?=[^\W\d_])"
+)
+
+
+def join_line_wrapped_hyphens(text: str) -> str:
+    """Rejoin words hyphenated at a line end ("environ-\\nment" -> "environment")."""
+
+    return _LINE_WRAP_JOIN_RE.sub("", str(text or ""))
+
+
 @dataclass(frozen=True, slots=True)
 class PdfCharGeometry:
     char_id: int
@@ -621,9 +632,17 @@ def _wrapped_line_fonts_match(
     left_band: PdfBaselineBand,
     right_band: PdfBaselineBand,
 ) -> bool:
+    # XeTeX PDFs often put every printed line in its own PyMuPDF block, so the
+    # two halves may sit in consecutive blocks.  ``line_id`` is page-global, so
+    # adjacency still holds; across blocks, also require the continuation to
+    # start before the wrap point (rules out a jump to another column).
+    if left.block_id != right.block_id and not (
+        _dot(right.origin, left_band.direction)
+        < _dot(left.origin, left_band.direction)
+    ):
+        return False
     if (
-        left.block_id != right.block_id
-        or right.line_id != left.line_id + 1
+        right.line_id != left.line_id + 1
         or not _direction_compatible(left_band.direction, right_band.direction)
         or left.is_math_font
         or right.is_math_font

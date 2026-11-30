@@ -124,6 +124,7 @@ from shared.scripts.pdf_word_geometry import (
     char_ids_in_range,
     expand_line_wrapped_word,
     hit_test_word,
+    join_line_wrapped_hyphens,
     range_cursor_from_point,
 )
 from shared.scripts.platform_runtime import configure_runtime_environment, portable_latex_source, ui_point_size
@@ -8581,7 +8582,7 @@ class QtPdfPreviewWindow(QWidget):
     # -- word / phrase lookup from a selection, tables --
 
     def lookup_selection(self) -> None:
-        selected = " ".join(self._selected_text.split())
+        selected = " ".join(join_line_wrapped_hyphens(self._selected_text).split())
         if not selected or not self._selection_pdf_boxes:
             return
         self._show_vocabulary_popup(selected, int(self._selection_pdf_boxes[0][0]))
