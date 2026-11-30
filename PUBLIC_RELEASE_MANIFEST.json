@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "profile": "public-math-english-v0.2",
-  "release_version": "0.2.0rc11",
+  "release_version": "0.2.0rc12",
   "python_requires": ">=3.12,<3.13",
   "file_count": 259,
   "files": [
@@ -28,7 +28,7 @@
     {
       "path": "pyproject.toml",
       "bytes": 1149,
-      "sha256": "68aedb1aadecc36758adeec41a07be6b1666fb5281d0131bae9cc2dda8b9932c"
+      "sha256": "28816a99077dff69153c0db0c0e9b06e0d140a982b431b69445b3ed0fcc5df53"
     },
     {
       "path": "requirements-public.txt",
@@ -487,8 +487,8 @@
     },
     {
       "path": "shared/scripts/pdf_word_geometry.py",
-      "bytes": 27420,
-      "sha256": "9ab0d345155ced3480438a20e652b8590a923725545be8a599d55ae57ecd7285"
+      "bytes": 28144,
+      "sha256": "954c99bff80c6b73d928a520d5c21be44980a2a396aaf93dc1dd16916eadaec4"
     },
     {
       "path": "shared/scripts/platform_runtime.py",
@@ -502,8 +502,8 @@
     },
     {
       "path": "shared/scripts/problem_bank_center_qt.py",
-      "bytes": 1290330,
-      "sha256": "83da0496d9756f3e2b1fd306c3be637df7323411341a29bcf962c6419c1a75a9"
+      "bytes": 1290388,
+      "sha256": "cabd557bd25ca0a56373652506e516b06347fb2ae0638278c7c1944615d6818c"
     },
     {
       "path": "shared/scripts/public_regression_core.py",
@@ -1143,22 +1143,22 @@
     {
       "path": "README.md",
       "bytes": 4461,
-      "sha256": "e08f4506e429c0cd856a2f2207eedac6733599567ffeda7db1d2c4cd0eb10ac6"
+      "sha256": "85258f47fcc30632efe79c1d7f71fcc646610f6f0d72888957ddad3223bb68fd"
     },
     {
       "path": "README.zh-CN.md",
       "bytes": 4461,
-      "sha256": "e08f4506e429c0cd856a2f2207eedac6733599567ffeda7db1d2c4cd0eb10ac6"
+      "sha256": "85258f47fcc30632efe79c1d7f71fcc646610f6f0d72888957ddad3223bb68fd"
     },
     {
       "path": "GETTING_STARTED.md",
       "bytes": 5642,
-      "sha256": "d18fbc4d49480584b44432e92936fb7e8a9fdc950538d98d2777f9994864a526"
+      "sha256": "a5c81ee73adcac6c24cbb93c18a62a161ff668b5182cf78c8c3ec9e38a0ba151"
     },
     {
       "path": "GETTING_STARTED.zh-CN.md",
       "bytes": 5642,
-      "sha256": "d18fbc4d49480584b44432e92936fb7e8a9fdc950538d98d2777f9994864a526"
+      "sha256": "a5c81ee73adcac6c24cbb93c18a62a161ff668b5182cf78c8c3ec9e38a0ba151"
     },
     {
       "path": "USER_GUIDE.md",
